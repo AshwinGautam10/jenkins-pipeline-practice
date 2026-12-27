@@ -13,6 +13,11 @@ pipeline {
             choices: ["dev", "test", "production"],
             description: 'Select deployment environment'
         )
+        booleanParam(
+            name: 'RUN_TESTS',
+            defaultValue: true,
+            description: 'Run automated tests?'
+        )
     }
     stages {
         stage('Build') {
@@ -23,6 +28,7 @@ pipeline {
                 echo "Workspace: ${env.WORKSPACE}"
                 echo "Building application: ${params.APP_NAME}"
                 echo "Selected Environment: ${params.ENVIRONMENT}"
+                echo "Run Tests: ${params.RUN_TESTS}"
             }
         }
 
