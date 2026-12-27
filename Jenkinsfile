@@ -5,7 +5,7 @@ pipeline {
     parameters {
         string(
             name: "APP_NAME",
-            default_value: "my-app",
+            defaultValue: "my-app",
             description: "Enter application name"
         )
     }
