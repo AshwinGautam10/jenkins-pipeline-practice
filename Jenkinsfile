@@ -6,10 +6,10 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                echo 'Building application'
-                echo 'Hello Jenkins! Automatic build triggered by GitHub webhook.'
-                sh 'whoami'
-                sh 'hostname'
+                echo "Build Number: ${env.BUILD_NUMBER}"
+                echo "Job Name: ${env.JOB_NAME}"
+                echo "Agent Name: ${env.NODE_NAME}"
+                echo "Workspace: ${env.WORKSPACE}"
             }
         }
 
