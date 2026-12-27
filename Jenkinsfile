@@ -2,7 +2,13 @@ pipeline {
     agent {
         label 'vinod'
     }
-
+    parameters {
+        string(
+            name: "APP_NAME",
+            default_value: "my-app",
+            description: "Enter application name"
+        )
+    }
     stages {
         stage('Build') {
             steps {
@@ -10,6 +16,7 @@ pipeline {
                 echo "Job Name: ${env.JOB_NAME}"
                 echo "Agent Name: ${env.NODE_NAME}"
                 echo "Workspace: ${env.WORKSPACE}"
+                echo "Building application: ${params.APP_NAME}"
             }
         }
 
