@@ -8,6 +8,11 @@ pipeline {
             defaultValue: "my-app",
             description: "Enter application name"
         )
+        choice(
+            name: "ENVIRONMENT",
+            choices: ["dev", "test", "production"],
+            description: 'Select deployment environment'
+        )
     }
     stages {
         stage('Build') {
@@ -17,6 +22,7 @@ pipeline {
                 echo "Agent Name: ${env.NODE_NAME}"
                 echo "Workspace: ${env.WORKSPACE}"
                 echo "Building application: ${params.APP_NAME}"
+                echo "Selected Environment: ${params.ENVIRONMENT}"
             }
         }
 
