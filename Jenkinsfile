@@ -1,12 +1,13 @@
 pipeline {
     agent {
-        label 'agent1'
+        label 'vinod'
     }
 
     stages {
         stage('Build') {
             steps {
                 echo 'Building application'
+                echo 'Hello Jenkins! Automatic build triggered by GitHub webhook.'
                 sh 'whoami'
                 sh 'hostname'
             }
