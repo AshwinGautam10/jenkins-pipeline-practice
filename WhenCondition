@@ -22,6 +22,9 @@ pipeline {
                     return true
                 }
             }
+            steps {
+                echo 'Deploying application'
+            }
         }
     }
 }
