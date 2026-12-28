@@ -4,7 +4,7 @@ pipeline {
     }
 
     environment {
-        ENVIRONMENT = "production"
+        ENVIRONMENT = "dev"
     }
 
     stages {
