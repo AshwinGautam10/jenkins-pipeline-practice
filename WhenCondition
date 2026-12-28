@@ -19,7 +19,7 @@ pipeline {
         stage('Deploy') {
             when {
                 expression {
-                    return true
+                    return false
                 }
             }
             steps {
