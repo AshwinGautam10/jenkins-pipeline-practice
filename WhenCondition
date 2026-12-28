@@ -3,6 +3,10 @@ pipeline {
         label 'vinod'
     }
 
+    environment {
+        ENVIRONMENT = "production"
+    }
+
     stages {
         stage('Build') {
             steps {
@@ -18,9 +22,7 @@ pipeline {
 
         stage('Deploy') {
             when {
-                expression {
-                    return false
-                }
+                environment name: "ENVIRONMENT", value: "production"
             }
             steps {
                 echo 'Deploying application'
