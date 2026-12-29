@@ -3,10 +3,6 @@ pipeline {
         label 'vinod'
     }
 
-    environment {
-        ENVIRONMENT = "dev"
-    }
-
     stages {
         stage('Build') {
             steps {
@@ -20,12 +16,16 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
-            when {
-                environment name: "ENVIRONMENT", value: "production"
+        stage("Approval"){
+            steps{
+                input message: "Do you want to deploy the application?",
+                      ok: "Approve"
             }
-            steps {
-                echo 'Deploying application'
+        }
+
+        stage('Deploy') {
+            steps{
+                echo "Deploying the application"
             }
         }
     }
