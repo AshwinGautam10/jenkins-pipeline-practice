@@ -8,8 +8,8 @@ pipeline{
       }
     }
 
-    stage("Parellel Testing"){
-      parellel{
+    stage("Parallel Testing"){
+      parallel{
         stage('Unit Test'){
           steps{
             echo "Running Unit Test"
