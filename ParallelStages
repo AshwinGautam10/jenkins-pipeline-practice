@@ -1,1 +1,37 @@
+pipeline{
+  agent{label 'vindoo'}
 
+  stages{
+    stage('Build'){
+      steps{
+        echo "Building the application"
+      }
+    }
+
+    stage("Parellel Testing"){
+      parellel{
+        stage('Unit Test'){
+          steps{
+            echo "Running Unit Test"
+          }
+        }
+        stage('Integration Test'){
+          steps{
+            echo "Running Integration Test"
+          }
+        }
+        stage("Security Test"){
+          steps{
+            echo "Running Security Test"
+          }
+        }
+      }
+    }
+
+    stage("Deploy"){
+      steps{
+        echo "Deploying the application"
+      }
+    }
+  }
+}
