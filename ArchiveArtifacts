@@ -1,1 +1,16 @@
-
+pipeline {
+  agent {label 'vinod'}
+  stages{
+    stage('Create Artifact') {
+      steps{
+        sh "mkdir -p output"
+        sh "echo 'Hello World!' > output/app.txt"
+      }
+    }
+    stage('Archive Artifact'){
+      steps{
+        archiveArtifacts artifacts: "output/app.txt"
+      }
+    }
+  }
+}
