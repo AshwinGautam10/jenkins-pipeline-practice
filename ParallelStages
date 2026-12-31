@@ -28,6 +28,15 @@ pipeline{
       }
     }
 
+    stage("Github Authenticattion") {
+      steps{
+        withAuthentication([string(credentialsId: 'github-token', variable: 'GITHUB_TOKEN')])
+        {
+          echo "Github token accessed successfully"
+        }
+      }
+    }
+
     stage("Deploy"){
       steps{
         echo "Deploying the application"
